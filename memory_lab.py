@@ -215,15 +215,20 @@ class Memory:
         self.db.execute("INSERT INTO documents(kind,text,sources) VALUES (?,?,?)",
                         (kind, text, json.dumps(sources)))
 
-    def add(self, session, role, text):
+    def add(self, session, role, text, *, retrieval_units=None):
         if role not in ("user", "assistant") or not isinstance(text, str) or not text.strip():
             raise ValueError("Messages need a user/assistant role and nonempty text.")
+        if retrieval_units is not None and (role != "user" or not isinstance(retrieval_units, list)
+                or not retrieval_units or not all(isinstance(unit, str) and unit.strip() for unit in retrieval_units)
+                or "".join(retrieval_units) != text):
+            raise ValueError("Retrieval units must be nonempty exact consecutive pieces of a user source.")
         with self.db:
             ident = self.db.execute("INSERT INTO messages(session,role,text) VALUES (?,?,?)",
                                    (session, role, text)).lastrowid
             # Retain assistant replies for the transcript, but never treat them as factual evidence.
             if role == "user":
-                self.document("raw", text, [ident])
+                for unit in retrieval_units if retrieval_units is not None else [text]:
+                    self.document("raw", unit, [ident])
         return ident
 
     def pending(self):

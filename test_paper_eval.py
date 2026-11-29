@@ -104,7 +104,7 @@ class PaperEvaluationTests(unittest.TestCase):
         for system, prompt in model.prompts:
             if system.startswith("Consolidate"):
                 self.assertNotIn("Chunk 2:", prompt)
-        self.assertEqual(report["report_version"], 2)
+        self.assertEqual(report["report_version"], 3)
 
     def test_long_chunks_work_with_smoke_consolidation(self):
         self.store.papers[0]["chunks"][0]["text"] = "x" * 1600
@@ -120,20 +120,31 @@ class PaperEvaluationTests(unittest.TestCase):
         inputs = [json.loads(prompt) for system, prompt in model.prompts if system.startswith("Consolidate")]
         self.assertEqual("".join(row["text"] for batch in inputs for row in batch),
                          "".join(chunk["text"] for chunk in before[0]["chunks"][:2]))
-        self.assertTrue(all(len(row["text"]) <= 20 for batch in inputs for row in batch))
+        self.assertEqual([row["text"] for batch in inputs for row in batch],
+                         [chunk["text"] for chunk in before[0]["chunks"][:2]])
         self.assertEqual(self.store.papers, before)
         self.assertEqual(report["chunk_chars"], 20)
         self.assertGreater(report["evaluated_chunk_count"], 2)
         self.assertEqual(report["selected_source_chunk_count"], 2)
         self.assertEqual(report["evaluated_unit_count"], sum(p["evaluated_units"] for p in report["papers"]))
-        self.assertEqual(report["consolidation_every_units"], 6)
+        self.assertEqual(report["consolidation_every_sources"], 6)
         for record in report["records"]:
             for source in record["source_provenance"].values():
                 self.assertIn(source["chunk_index"], (0, 1))
-                self.assertGreaterEqual(source["subchunk_index"], 0)
             self.assertEqual(record["retrieved_document_count"], len(record["evidence"]))
             self.assertEqual(record["evidence_serialized_characters"],
                              sum(len(json.dumps(row, ensure_ascii=False)) for row in record["evidence"]))
+
+    def test_retrieval_chunking_cannot_change_dream_prompts_or_source_hash(self):
+        original, split = RecordingModel(), RecordingModel()
+        first = evaluate_papers(self.store, original, self.questions)
+        second = evaluate_papers(self.store, split, self.questions, chunk_chars=20)
+        dreams = lambda model: [(system, prompt) for system, prompt in model.prompts if system.startswith("Consolidate")]
+        self.assertEqual(dreams(original), dreams(split))
+        self.assertEqual(first["preprocessing"][0]["calls"], second["preprocessing"][0]["calls"])
+        self.assertEqual(first["source_corpus_sha256"], second["source_corpus_sha256"])
+        self.assertNotEqual(first["corpus_sha256"], second["corpus_sha256"])
+        self.assertEqual(first["preprocessing_usage"]["requests"], second["preprocessing_usage"]["requests"])
 
     def test_invalid_rechunk_limit_fails_before_calls(self):
         for value in (0, -1, True, 2001, "400"):

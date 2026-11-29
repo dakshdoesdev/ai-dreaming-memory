@@ -32,3 +32,11 @@ Raw RAG uses no consolidation calls. Summary and replay are generated together, 
 Run full-text extraction/evaluation by omitting the explicit prefix option. Before making a general claim, use independent paper sets, expert-authored tasks with attribution/citation scoring, repeated trials and several context budgets. Add dense/hybrid retrieval and evidence-matched controls. Report failure rates, total preprocessing+answering cost, and whether any gain survives these controls.
 
 Exact evidence validation prevents invented quote strings but does not establish scientific truth or correct discourse attribution. Author-reported gaps remain model interpretations requiring review. Downloaded full texts retain their original licenses and are not included in the repository.
+
+## Follow-up protocol correction
+
+The initial protocol above records the historical pilot and is not retroactively changed. The [current acceptance requirements](REQUIREMENTS.md) govern future claims.
+
+Starting with report version 3, `--chunk-chars` changes only raw retrieval documents. Original source messages, canonical IDs, consolidation prompts and six-source batch composition stay fixed. All derived memories cite the intact source. Both source-corpus and retrieval-unit hashes are recorded. Regression tests compare original versus split retrieval runs and require identical consolidation prompts and call counts; a real-prefix offline check confirms four preprocessing calls in either case and an unchanged persistent database hash.
+
+This fixes the previous control's extra consolidation calls, but does not by itself match model input tokens or remove arm-specific BM25 statistics. Character-budget and packing controls are sensitivity studies. New generated-answer comparisons, independent questions, and audited attribution/citation scoring remain required before an effectiveness claim.

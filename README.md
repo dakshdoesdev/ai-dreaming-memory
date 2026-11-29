@@ -30,7 +30,7 @@ This Python experiment collects arXiv papers, extracts evidence-grounded researc
 
 The raw baseline fitted **one whole chunk per question**, versus an average of **4.0 records with memory** and **3.75 with replay**. Chunk packing and changed BM25 length statistics confound the comparison; matched-granularity and token-budget controls are needed to isolate the memory effect.
 
-[Follow-up retrieval tests](artifacts/RETRIEVAL_CONTROLS.md) now reproduce this bias and provide an opt-in `--chunk-chars` control. Raising the raw context budget or using smaller pieces increases evidence coverage on the prefix; no new model-accuracy claim is made.
+[Follow-up retrieval tests](artifacts/RETRIEVAL_CONTROLS.md) now reproduce this bias and provide an opt-in `--chunk-chars` control with unchanged consolidation inputs and batching. Raising the raw context budget or using smaller pieces increases evidence coverage on the prefix; no new model-accuracy claim is made.
 
 Read the [full results, costs and scoring audit](artifacts/RESULTS.md), or inspect the [raw answers and provenance hashes](artifacts/deepseek-pilot.json).
 
@@ -96,7 +96,7 @@ See [architecture and storage](docs/ARCHITECTURE.md) and the [experiment protoco
 | Run a first experiment | [Getting started](docs/GETTING_STARTED.md) |
 | Look up a flag, default or recovery step | [CLI reference](docs/CLI.md) |
 | Understand modules, storage and provenance | [Architecture](docs/ARCHITECTURE.md) |
-| Review the research design | [Protocol](docs/EXPERIMENT.md) and [source research](docs/RESEARCH.md) |
+| Review the research design | [Requirements](docs/REQUIREMENTS.md), [protocol](docs/EXPERIMENT.md) and [source research](docs/RESEARCH.md) |
 | Inspect results and extraction errors | [Live results](artifacts/RESULTS.md) and [extraction audit](artifacts/EXTRACTION_AUDIT.md) |
 | Improve the project | [Contributing](CONTRIBUTING.md) and [changelog](CHANGELOG.md) |
 

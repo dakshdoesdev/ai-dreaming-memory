@@ -49,6 +49,18 @@ class MemoryTests(unittest.TestCase):
             self.assertEqual(reopened.retrieve("coffee"), [])
             self.assertEqual(reopened.retrieve("green tea")[0]["sources"], [1])
 
+    def test_retrieval_units_preserve_the_source_used_for_consolidation(self):
+        text = "Green tea. Lunch at noon."
+        sid = self.store.add("session", "user", text, retrieval_units=["Green tea. ", "Lunch at noon."])
+        self.assertEqual(self.store.db.execute("SELECT text FROM messages WHERE id=?", (sid,)).fetchone()[0], text)
+        self.assertEqual(self.store.pending(), 1)
+        self.assertEqual(self.store.retrieve("Lunch", "rag")[0]["sources"], [sid])
+        self.assertEqual(self.store.retrieve("Lunch", "rag")[0]["text"], "Lunch at noon.")
+        for invalid in (["Different text"], [], [text, ""], [None]):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self.store.add("session", "user", text, retrieval_units=invalid)
+        self.assertEqual(self.store.pending(), 1)
+
     def test_dream_adds_summary_replay_once_and_preserves_baseline(self):
         self.add_preference()
         baseline = self.store.retrieve("tea", "rag")
