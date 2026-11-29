@@ -14,6 +14,14 @@ Full text was collected for four version-pinned papers (333 chunks). The experim
 
 Consolidation improved the predefined rubric pass count in this small run. **Replay provided no additional rubric improvement.** This is not evidence of broad superiority over RAG. There are only three connected support clusters; the implementation suppresses a confidence interval rather than reporting misleading precision.
 
+## Retrieval packing confound
+
+The nominal budget was equal, but realized evidence differed. The recorded contexts contain an average of **1.0 raw document**, **4.0 summary-arm documents**, and **3.75 replay-arm documents** per question. Mean retrieved text lengths were 1,291.2, 1,876.0 and 2,114.9 characters respectively (excluding serialized metadata).
+
+Raw chunks contain 1,200 source characters plus headers. Whole-document packing under the 2,400-character serialized budget prevents two typical raw chunks from fitting. That makes evidence spanning multiple chunks particularly difficult for the raw baseline. Adding shorter derived documents also changes the eligible corpus's BM25 length statistics. The score difference therefore does not isolate semantic memory consolidation from chunk granularity, packing and retrieval effects.
+
+A stronger follow-up should compare smaller raw chunks and matched realized token budgets across all arms, then vary corpus scope and use independent, source-audited task groups. Preserve the original scores as descriptive pilot results; do not reinterpret them as a controlled estimate of memory quality.
+
 ## Rubric audit
 
 The published scores retain the original rubric; it was not changed after seeing answers. Post-run textual review identified clear false negatives:

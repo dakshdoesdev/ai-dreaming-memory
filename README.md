@@ -28,6 +28,8 @@ This Python experiment collects arXiv papers, extracts evidence-grounded researc
 
 **Consolidation helped this pilot; replay added no gain.** This was one run on the first six chunks of four papers, with a fixed character budget. Literal scoring has documented false negatives, and the memory arms used more tokens. These results do not establish general superiority over RAG.
 
+The raw baseline fitted **one whole chunk per question**, versus an average of **4.0 records with memory** and **3.75 with replay**. Chunk packing and changed BM25 length statistics confound the comparison; matched-granularity and token-budget controls are needed to isolate the memory effect.
+
 Read the [full results, costs and scoring audit](artifacts/RESULTS.md), or inspect the [raw answers and provenance hashes](artifacts/deepseek-pilot.json).
 
 ## What the agent does
