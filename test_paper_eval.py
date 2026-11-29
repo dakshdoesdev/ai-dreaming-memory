@@ -104,13 +104,51 @@ class PaperEvaluationTests(unittest.TestCase):
         for system, prompt in model.prompts:
             if system.startswith("Consolidate"):
                 self.assertNotIn("Chunk 2:", prompt)
-        self.assertEqual(report["report_version"], 1)
+        self.assertEqual(report["report_version"], 2)
 
     def test_long_chunks_work_with_smoke_consolidation(self):
         self.store.papers[0]["chunks"][0]["text"] = "x" * 1600
         report = evaluate_papers(self.store, SmokeModel(), self.questions)
         self.assertTrue(report["smoke_only"])
         self.assertEqual(report["evaluated_chunk_count"], 8)
+
+    def test_rechunk_preserves_selected_text_provenance_and_live_store(self):
+        before = copy.deepcopy(self.store.papers)
+        model = RecordingModel()
+        report = evaluate_papers(self.store, model, self.questions,
+                                 max_chunks_per_paper=2, chunk_chars=20)
+        inputs = [json.loads(prompt) for system, prompt in model.prompts if system.startswith("Consolidate")]
+        self.assertEqual("".join(row["text"] for batch in inputs for row in batch),
+                         "".join(chunk["text"] for chunk in before[0]["chunks"][:2]))
+        self.assertTrue(all(len(row["text"]) <= 20 for batch in inputs for row in batch))
+        self.assertEqual(self.store.papers, before)
+        self.assertEqual(report["chunk_chars"], 20)
+        self.assertGreater(report["evaluated_chunk_count"], 2)
+        self.assertEqual(report["selected_source_chunk_count"], 2)
+        self.assertEqual(report["evaluated_unit_count"], sum(p["evaluated_units"] for p in report["papers"]))
+        self.assertEqual(report["consolidation_every_units"], 6)
+        for record in report["records"]:
+            for source in record["source_provenance"].values():
+                self.assertIn(source["chunk_index"], (0, 1))
+                self.assertGreaterEqual(source["subchunk_index"], 0)
+            self.assertEqual(record["retrieved_document_count"], len(record["evidence"]))
+            self.assertEqual(record["evidence_serialized_characters"],
+                             sum(len(json.dumps(row, ensure_ascii=False)) for row in record["evidence"]))
+
+    def test_invalid_rechunk_limit_fails_before_calls(self):
+        for value in (0, -1, True, 2001, "400"):
+            model = RecordingModel()
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                evaluate_papers(self.store, model, self.questions, chunk_chars=value)
+            self.assertEqual(model.calls, [])
+
+    def test_unusable_tail_rejected_before_earlier_batches_can_call_model(self):
+        for text in ("x" * 400 + " ", "x" * 401):
+            self.store.papers[0]["chunks"][-1]["text"] = text
+            model = RecordingModel()
+            with self.subTest(text=text[-1:]), self.assertRaisesRegex(ValueError, "blank or one-character"):
+                evaluate_papers(self.store, model, self.questions, chunk_chars=400)
+            self.assertEqual(model.calls, [])
 
     def test_overlapping_paper_supports_share_one_cluster(self):
         self.store.papers.append({"metadata": {"arxiv_id": "2410.10813v1"}, "text": "Other memory paper evidence.",

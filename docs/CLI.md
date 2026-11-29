@@ -98,9 +98,22 @@ The paper database must already contain a corpus, including for offline evaluati
 | `--k N` | `4` | Maximum retrieved documents per answer. |
 | `--budget N` | `2400` | Budget for serialized evidence entries, in characters. |
 | `--max-chunks-per-paper N` | No limit | First-N prefix pilot; otherwise use all collected chunks. |
+| `--chunk-chars N` | Original chunks | Evaluation-only exact slices of 1–2000 characters, applied equally to all arms after prefix selection. |
 | `--out PATH` | Timestamped JSON under `results/` | New report path; existing files are rejected. |
 
 `k`, `budget` and the prefix limit must be positive. A character budget is not a token budget. A seed does not make hosted inference deterministic.
+
+For packing controls, compare the same prefix with `--chunk-chars 400 --budget 2400` and with original chunks at `--budget 6000`. Rechunking preserves original text and records parent/subchunk provenance; it does not modify the source database. It can split words, change BM25 statistics and increase consolidation calls because consolidation still runs every six ingested units. It is an experimental control, not a guaranteed improvement. Reports record actual retrieved-document counts and text/serialized character usage per answer and their means by arm.
+
+A split that creates a blank or one-character unit is rejected during preflight, before model calls; choose another size. Version-2 reports distinguish `selected_source_chunk_count` from `evaluated_unit_count` and include per-paper `selected_source_chunks`, `evaluated_units` and unit hashes. `consolidation_every_units` states the batching unit explicitly; legacy chunk-count fields remain labeled for compatibility.
+
+An offline raw-only diagnostic requires no model or consolidation calls:
+
+```bash
+python3 retrieval_controls.py --db data/papers.sqlite3 --out results/packing-controls.json
+```
+
+It compares original versus 400-character chunks at 2400/6000-character budgets on the first-six-chunks prefix and the full collected corpus. It opens the source database read-only and reports phrase coverage, not generated-answer accuracy. See [the measured controls](../artifacts/RETRIEVAL_CONTROLS.md).
 
 The question file is a JSON list. Each item needs a unique `id`, `question`, `kind` (`recall`, `task`, `abstention`), `required` alias groups, and `support_papers` containing collected versioned IDs. `forbidden` is optional. All required groups must match; any alias within a group is sufficient. Abstention requires normalized `UNKNOWN` and an empty support list. See [the fixed pilot questions](../examples/paper_questions.json) and [experiment protocol](EXPERIMENT.md).
 

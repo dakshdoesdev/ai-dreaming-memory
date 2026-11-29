@@ -154,6 +154,16 @@ class MemoryTests(unittest.TestCase):
             self.assertIn(row["text"], ("I prefer green tea in the morning.", "Tea is served at noon."))
         self.assertLessEqual(sum(len(json.dumps(row, ensure_ascii=False)) for row in self.store.retrieve("tea", budget=200)), 200)
 
+    def test_whole_chunk_packing_and_finer_granularity_control(self):
+        for index in range(4):
+            self.store.add("long", "user", "evidence " + str(index) + "x" * 1280)
+        self.assertEqual(len(self.store.retrieve("evidence", budget=2400)), 1)
+        self.assertEqual(len(self.store.retrieve("evidence", budget=6000)), 4)
+        with contextlib.closing(lab.Memory(":memory:")) as fine:
+            for index in range(4):
+                fine.add("short", "user", "evidence " + str(index) + "x" * 390)
+            self.assertEqual(len(fine.retrieve("evidence", budget=2400)), 4)
+
     def test_invalid_input_and_query_punctuation(self):
         for role, text in (("system", "hello"), ("user", "  "), ("user", None)):
             with self.subTest(role=role, text=text), self.assertRaises(ValueError):

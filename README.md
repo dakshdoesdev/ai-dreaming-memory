@@ -30,6 +30,8 @@ This Python experiment collects arXiv papers, extracts evidence-grounded researc
 
 The raw baseline fitted **one whole chunk per question**, versus an average of **4.0 records with memory** and **3.75 with replay**. Chunk packing and changed BM25 length statistics confound the comparison; matched-granularity and token-budget controls are needed to isolate the memory effect.
 
+[Follow-up retrieval tests](artifacts/RETRIEVAL_CONTROLS.md) now reproduce this bias and provide an opt-in `--chunk-chars` control. Raising the raw context budget or using smaller pieces increases evidence coverage on the prefix; no new model-accuracy claim is made.
+
 Read the [full results, costs and scoring audit](artifacts/RESULTS.md), or inspect the [raw answers and provenance hashes](artifacts/deepseek-pilot.json).
 
 ## What the agent does

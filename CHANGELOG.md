@@ -4,6 +4,8 @@ Source releases are recorded below. The repository is not published as an instal
 
 ## Unreleased
 
+- Add evaluation-only `--chunk-chars` controls with preserved provenance and per-answer packing metrics.
+- Add read-only raw-RAG diagnostics comparing chunk granularity and context budgets on prefix/full corpora, plus regression tests.
 - Clarify the pilot's whole-chunk packing and BM25 length-statistics confounds in the README and results report.
 - Reconcile this changelog with the existing GitHub source release.
 

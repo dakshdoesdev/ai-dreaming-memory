@@ -15,6 +15,15 @@ def _positive(value, name):
         raise ValueError(f"{name} must be a positive integer.")
 
 
+def evaluation_units(text, chunk_chars=None):
+    """Keep exact source slices; reject unusable tails before any inference."""
+    width = chunk_chars or len(text)
+    units = [text[start:start + width] for start in range(0, len(text), width)]
+    if not units or any(not unit.strip() or len(unit) < 2 for unit in units):
+        raise ValueError("Chunking creates a blank or one-character unit; choose another --chunk-chars value.")
+    return units
+
+
 def validate_questions(questions, paper_ids):
     """Validate the complete held-out rubric before any paid model request."""
     if not isinstance(questions, list) or not questions:
@@ -77,7 +86,7 @@ def _question_clusters(questions):
 
 
 def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=2400,
-                    max_chunks_per_paper=None):
+                    max_chunks_per_paper=None, chunk_chars=None):
     """Compare raw RAG, summaries and replay without changing the persistent store.
 
     PaperStore.get_papers() supplies metadata/text/chunks. The model implements
@@ -87,6 +96,10 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
         _positive(value, name)
     if max_chunks_per_paper is not None:
         _positive(max_chunks_per_paper, "max_chunks_per_paper")
+    if chunk_chars is not None:
+        _positive(chunk_chars, "chunk_chars")
+        if chunk_chars > 2000:
+            raise ValueError("chunk_chars must not exceed 2000.")
     if type(seed) is not int:
         raise ValueError("seed must be an integer.")
     papers = store.get_papers()
@@ -103,14 +116,19 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
         if not original_chunks:
             raise ValueError(f"Paper {ident} has no text chunks.")
         chunks = original_chunks[:max_chunks_per_paper] if max_chunks_per_paper is not None else original_chunks
+        first_unit = len(frozen)
         for chunk in chunks:
             text = chunk["text"]
             if not isinstance(text, str) or not text.strip() or len(text) > 2000:
                 raise ValueError("Paper chunks must contain 1–2000 characters; rechunk before evaluating.")
-            frozen.append({"paper_id": ident, "chunk_index": chunk["chunk_index"], "text": text})
+            for index, unit in enumerate(evaluation_units(text, chunk_chars)):
+                frozen.append({"paper_id": ident, "chunk_index": chunk["chunk_index"],
+                               "subchunk_index": index, "text": unit})
         manifest.append({"arxiv_id": ident, "title": metadata.get("title"), "url": metadata.get("url"),
             "text_sha256": hashlib.sha256(paper["text"].encode()).hexdigest(), "chunks": len(chunks),
             "original_chunks": len(original_chunks), "evaluated_chunks": len(chunks),
+            "selected_source_chunks": len(chunks), "evaluated_units": len(frozen) - first_unit,
+            "evaluated_units_sha256": hashlib.sha256(json.dumps(frozen[first_unit:], sort_keys=True).encode()).hexdigest(),
             "evaluated_chunks_sha256": hashlib.sha256(json.dumps(
                 [{"chunk_index": chunk["chunk_index"], "text": chunk["text"]} for chunk in chunks],
                 sort_keys=True).encode()).hexdigest()})
@@ -123,7 +141,8 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
                 start = len(model.calls)
                 for chunk in frozen:
                     source_id = memory.add(chunk["paper_id"], "user", chunk["text"])
-                    sources[source_id] = {"arxiv_id": chunk["paper_id"], "chunk_index": chunk["chunk_index"]}
+                    sources[source_id] = {"arxiv_id": chunk["paper_id"], "chunk_index": chunk["chunk_index"],
+                                          "subchunk_index": chunk["subchunk_index"]}
                     if memory.pending() >= 6:
                         memory.dream(model, batch_size=6)
                 while memory.pending():
@@ -147,6 +166,9 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
                         records.append({"question_id": question["id"], "repeat": repeat, "arm": arm,
                             "kind": question["kind"], "question": question["question"], "answer": answer,
                             "passed": grade(answer, question), "evidence": evidence,
+                            "retrieved_document_count": len(evidence),
+                            "evidence_text_characters": sum(len(entry["text"]) for entry in evidence),
+                            "evidence_serialized_characters": sum(len(json.dumps(entry, ensure_ascii=False)) for entry in evidence),
                             "source_provenance": {str(ident): sources[ident] for ident in sorted(source_ids)},
                             "retrieved_papers": sorted(found), "support_papers": question["support_papers"],
                             "source_recall": len(found & required) / len(required) if required else None,
@@ -155,6 +177,9 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
     for arm in ARMS:
         rows = [row for row in records if row["arm"] == arm]
         metrics[arm] = {"answer_accuracy": sum(row["passed"] for row in rows) / len(rows),
+            "mean_retrieved_documents": sum(row["retrieved_document_count"] for row in rows) / len(rows),
+            "mean_evidence_text_characters": sum(row["evidence_text_characters"] for row in rows) / len(rows),
+            "mean_evidence_serialized_characters": sum(row["evidence_serialized_characters"] for row in rows) / len(rows),
             "counts": {kind: sum(row["kind"] == kind for row in rows) for kind in ("recall", "task", "abstention")},
             "usage": _usage([call for row in rows for call in row["calls"]])}
         for kind in ("recall", "task", "abstention"):
@@ -176,17 +201,23 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
         paired[arm] = {"mean_support_cluster_delta": sum(deltas) / len(deltas), "support_clusters": len(deltas),
             "bootstrap_95_ci": interval, "uncertainty": "Exploratory, conditional on one shared corpus; not independent corpus trials."
             if interval else "Too few support clusters (<5); no confidence interval reported."}
-    return {"report_version": 1, "experiment": "paper-memory-pilot", "model": model.model,
+    return {"report_version": 2, "experiment": "paper-memory-pilot", "model": model.model,
         "smoke_only": isinstance(model, SmokeModel),
         "repeats": repeats, "seed": seed, "retrieval_k": k, "context_char_budget": budget,
         "corpus_scope": "first_chunks_per_paper" if max_chunks_per_paper is not None else "all_collected_chunks",
         "max_chunks_per_paper": max_chunks_per_paper,
+        "chunk_chars": chunk_chars,
         "original_chunk_count": sum(paper["original_chunks"] for paper in manifest),
         "evaluated_chunk_count": len(frozen),
+        "selected_source_chunk_count": sum(paper["selected_source_chunks"] for paper in manifest),
+        "evaluated_unit_count": len(frozen),
+        "count_units": {"papers.evaluated_chunks": "original selected source chunks",
+                        "evaluated_chunk_count": "evaluation units after optional splitting"},
         "question_source_coverage": {"granularity": "paper", "all_support_papers_present": True,
             "answer_evidence_in_selected_chunks_verified": False,
             "limitation": "Support labels identify papers, not answer-bearing chunks; a selected prefix may omit the required evidence."},
-        "consolidation_every_chunks": 6, "arm_orders": arm_orders, "papers": manifest,
+        "consolidation_every_chunks": 6, "consolidation_every_units": 6,
+        "arm_orders": arm_orders, "papers": manifest,
         "corpus_sha256": hashlib.sha256(json.dumps(frozen, sort_keys=True).encode()).hexdigest(),
         "questions_sha256": hashlib.sha256(json.dumps(questions, sort_keys=True).encode()).hexdigest(),
         "metrics": metrics, "paired_vs_rag": paired, "preprocessing": preprocessing, "records": records,
@@ -201,5 +232,7 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
             "All papers share one corpus; support-cluster bootstrap intervals are exploratory, not population claims.",
             "Summary/replay preprocessing is generated together and shared; raw RAG needs none of that cost.",
             "Replay is retrieved synthetic text, not model training. Character budgets are not token budgets.",
+            "Whole-document packing and arm-specific BM25 length statistics can confound the comparison.",
+            "Rechunking uses exact non-overlapping character slices; it can split words and changes consolidation batch composition.",
             "API usage is provider-reported successful-call usage; failed-request charges may be missing.",
             "Temperature zero and repeated hosted calls do not guarantee deterministic outputs."]}

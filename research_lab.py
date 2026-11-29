@@ -87,6 +87,8 @@ def main():
     evaluate.add_argument("--budget", type=positive, default=2400)
     evaluate.add_argument("--max-chunks-per-paper", type=positive, default=None,
                           help="Explicit first-N-chunks pilot; default evaluates full corpus")
+    evaluate.add_argument("--chunk-chars", type=positive, default=None,
+                          help="Split selected chunks equally for all arms (1–2000 chars); source DB unchanged")
     evaluate.add_argument("--out", default=None)
     report = sub.add_parser("report", help="Render a saved experiment as a readable Markdown report")
     report.add_argument("input")
@@ -151,7 +153,7 @@ def main():
                 json.dump({"status": "running", "smoke_only": args.offline}, handle)
                 handle.flush()
                 report = evaluate_papers(store, model_for(args), questions, args.repeats, args.seed, args.k, args.budget,
-                                         args.max_chunks_per_paper)
+                                         args.max_chunks_per_paper, args.chunk_chars)
                 report["implementation_sha256"] = implementation
                 report["code_revision"] = revision
                 handle.seek(0)
