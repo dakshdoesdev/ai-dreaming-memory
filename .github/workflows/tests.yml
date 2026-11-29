@@ -14,4 +14,4 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -v
-      - run: python -m compileall -q memory_lab.py research_lab.py paper_store.py paper_extract.py paper_eval.py
+      - run: python -m compileall -q memory_lab.py research_lab.py paper_store.py paper_extract.py paper_eval.py retrieval_controls.py

@@ -1,0 +1,2810 @@
+{
+  "experiment": "raw-rag-packing-controls",
+  "model_calls": 0,
+  "questions_sha256": "86b514a80dce0015eb121d905c8b5f70dc344877f8e487b4a57ccac500b360e1",
+  "conditions": [
+    {
+      "max_chunks_per_paper": 6,
+      "chunk_chars": null,
+      "budget": 2400,
+      "indexed_documents": 24,
+      "selected_source_chunks": 24,
+      "source_sha256": "ec6cfce959e3f654fe3f65e790baf285d057a9f79cca3a3842cb86321866d361",
+      "mean_documents": 1.0,
+      "mean_serialized_characters": 1343.8333333333333,
+      "support_paper_recall": 0.9,
+      "answerable_questions_with_all_alias_groups": 4,
+      "answerable_question_count": 10,
+      "records": [
+        {
+          "question_id": "lme-stages",
+          "kind": "recall",
+          "documents": 1,
+          "text_characters": 1302,
+          "serialized_characters": 1350,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "lme-questions",
+          "kind": "recall",
+          "documents": 1,
+          "text_characters": 1302,
+          "serialized_characters": 1366,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "mab-competencies",
+          "kind": "recall",
+          "documents": 1,
+          "text_characters": 1300,
+          "serialized_characters": 1351,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-technique",
+          "kind": "recall",
+          "documents": 1,
+          "text_characters": 1270,
+          "serialized_characters": 1333,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "coala-components",
+          "kind": "recall",
+          "documents": 1,
+          "text_characters": 1272,
+          "serialized_characters": 1320,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-domains",
+          "kind": "recall",
+          "documents": 1,
+          "text_characters": 1270,
+          "serialized_characters": 1322,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "lme-brief",
+          "kind": "task",
+          "documents": 1,
+          "text_characters": 1302,
+          "serialized_characters": 1351,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "mab-brief",
+          "kind": "task",
+          "documents": 1,
+          "text_characters": 1300,
+          "serialized_characters": 1351,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "coala-memgpt",
+          "kind": "task",
+          "documents": 1,
+          "text_characters": 1272,
+          "serialized_characters": 1320,
+          "support_paper_recall": 0.5,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "framework-compare",
+          "kind": "task",
+          "documents": 1,
+          "text_characters": 1302,
+          "serialized_characters": 1350,
+          "support_paper_recall": 0.5,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-amd",
+          "kind": "abstention",
+          "documents": 1,
+          "text_characters": 1302,
+          "serialized_characters": 1366,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-replay",
+          "kind": "abstention",
+          "documents": 1,
+          "text_characters": 1300,
+          "serialized_characters": 1346,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 2,
+              "subchunk_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "max_chunks_per_paper": 6,
+      "chunk_chars": null,
+      "budget": 6000,
+      "indexed_documents": 24,
+      "selected_source_chunks": 24,
+      "source_sha256": "ec6cfce959e3f654fe3f65e790baf285d057a9f79cca3a3842cb86321866d361",
+      "mean_documents": 4.0,
+      "mean_serialized_characters": 5354.75,
+      "support_paper_recall": 1.0,
+      "answerable_questions_with_all_alias_groups": 9,
+      "answerable_question_count": 10,
+      "records": [
+        {
+          "question_id": "lme-stages",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 5146,
+          "serialized_characters": 5354,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "lme-questions",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 5178,
+          "serialized_characters": 5384,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 2,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 3,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "mab-competencies",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 5172,
+          "serialized_characters": 5398,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-technique",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 5080,
+          "serialized_characters": 5303,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 3,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "coala-components",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 5088,
+          "serialized_characters": 5284,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 2,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-domains",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 5082,
+          "serialized_characters": 5302,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "lme-brief",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 5206,
+          "serialized_characters": 5417,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 3,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "mab-brief",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 5200,
+          "serialized_characters": 5415,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "coala-memgpt",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 5086,
+          "serialized_characters": 5297,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 2,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "framework-compare",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 5176,
+          "serialized_characters": 5378,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-amd",
+          "kind": "abstention",
+          "documents": 4,
+          "text_characters": 5206,
+          "serialized_characters": 5413,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 2,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-replay",
+          "kind": "abstention",
+          "documents": 4,
+          "text_characters": 5114,
+          "serialized_characters": 5312,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 2,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 2,
+              "subchunk_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "max_chunks_per_paper": 6,
+      "chunk_chars": 400,
+      "budget": 2400,
+      "indexed_documents": 96,
+      "selected_source_chunks": 24,
+      "source_sha256": "ec6cfce959e3f654fe3f65e790baf285d057a9f79cca3a3842cb86321866d361",
+      "mean_documents": 4.0,
+      "mean_serialized_characters": 1685.25,
+      "support_paper_recall": 1.0,
+      "answerable_questions_with_all_alias_groups": 8,
+      "answerable_question_count": 10,
+      "records": [
+        {
+          "question_id": "lme-stages",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1787,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 3,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 5,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "lme-questions",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1004,
+          "serialized_characters": 1185,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 2,
+              "subchunk_index": 3
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 3,
+              "subchunk_index": 3
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 0,
+              "subchunk_index": 1
+            }
+          ]
+        },
+        {
+          "question_id": "mab-competencies",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1785,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-technique",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1787,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 5,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "coala-components",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1782,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 2,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-domains",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1790,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 3,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "lme-brief",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1302,
+          "serialized_characters": 1480,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 3,
+              "subchunk_index": 3
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            }
+          ]
+        },
+        {
+          "question_id": "mab-brief",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1300,
+          "serialized_characters": 1485,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 0,
+              "subchunk_index": 3
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "coala-memgpt",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1779,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 2,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "framework-compare",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1788,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-amd",
+          "kind": "abstention",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1793,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 2,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 4,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-replay",
+          "kind": "abstention",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1782,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 2,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 2,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 3,
+              "subchunk_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "max_chunks_per_paper": 6,
+      "chunk_chars": 400,
+      "budget": 6000,
+      "indexed_documents": 96,
+      "selected_source_chunks": 24,
+      "source_sha256": "ec6cfce959e3f654fe3f65e790baf285d057a9f79cca3a3842cb86321866d361",
+      "mean_documents": 4.0,
+      "mean_serialized_characters": 1685.25,
+      "support_paper_recall": 1.0,
+      "answerable_questions_with_all_alias_groups": 8,
+      "answerable_question_count": 10,
+      "records": [
+        {
+          "question_id": "lme-stages",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1787,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 3,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 5,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "lme-questions",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1004,
+          "serialized_characters": 1185,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 2,
+              "subchunk_index": 3
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 3,
+              "subchunk_index": 3
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 0,
+              "subchunk_index": 1
+            }
+          ]
+        },
+        {
+          "question_id": "mab-competencies",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1785,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-technique",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1787,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 5,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "coala-components",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1782,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 2,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-domains",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1790,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 3,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "lme-brief",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1302,
+          "serialized_characters": 1480,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 3,
+              "subchunk_index": 3
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            }
+          ]
+        },
+        {
+          "question_id": "mab-brief",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1300,
+          "serialized_characters": 1485,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 0,
+              "subchunk_index": 3
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "coala-memgpt",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1779,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 2,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "framework-compare",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1788,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-amd",
+          "kind": "abstention",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1793,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 2,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 4,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-replay",
+          "kind": "abstention",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1782,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 2,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 2,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 3,
+              "subchunk_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "max_chunks_per_paper": null,
+      "chunk_chars": null,
+      "budget": 2400,
+      "indexed_documents": 333,
+      "selected_source_chunks": 333,
+      "source_sha256": "467b82fce548d61dbb6f1f5c706bfbc0ac00e6736c231335ef7cbf6c16ee2a5e",
+      "mean_documents": 2.0,
+      "mean_serialized_characters": 2013.9166666666667,
+      "support_paper_recall": 1.0,
+      "answerable_questions_with_all_alias_groups": 2,
+      "answerable_question_count": 10,
+      "records": [
+        {
+          "question_id": "lme-stages",
+          "kind": "recall",
+          "documents": 2,
+          "text_characters": 1752,
+          "serialized_characters": 1849,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 83,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "lme-questions",
+          "kind": "recall",
+          "documents": 2,
+          "text_characters": 1753,
+          "serialized_characters": 1854,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 33,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 83,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "mab-competencies",
+          "kind": "recall",
+          "documents": 2,
+          "text_characters": 2188,
+          "serialized_characters": 2290,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 43,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-technique",
+          "kind": "recall",
+          "documents": 2,
+          "text_characters": 2158,
+          "serialized_characters": 2273,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 43,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "coala-components",
+          "kind": "recall",
+          "documents": 2,
+          "text_characters": 1723,
+          "serialized_characters": 1818,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 60,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 83,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-domains",
+          "kind": "recall",
+          "documents": 2,
+          "text_characters": 2159,
+          "serialized_characters": 2259,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 28,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 43,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "lme-brief",
+          "kind": "task",
+          "documents": 2,
+          "text_characters": 1753,
+          "serialized_characters": 1852,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 13,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 83,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "mab-brief",
+          "kind": "task",
+          "documents": 2,
+          "text_characters": 1877,
+          "serialized_characters": 1974,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 6,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 97,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "coala-memgpt",
+          "kind": "task",
+          "documents": 2,
+          "text_characters": 2161,
+          "serialized_characters": 2264,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 55,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 43,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "framework-compare",
+          "kind": "task",
+          "documents": 2,
+          "text_characters": 1751,
+          "serialized_characters": 1872,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 83,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 15,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-amd",
+          "kind": "abstention",
+          "documents": 2,
+          "text_characters": 1752,
+          "serialized_characters": 1865,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 83,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-replay",
+          "kind": "abstention",
+          "documents": 2,
+          "text_characters": 1878,
+          "serialized_characters": 1997,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 87,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 97,
+              "subchunk_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "max_chunks_per_paper": null,
+      "chunk_chars": null,
+      "budget": 6000,
+      "indexed_documents": 333,
+      "selected_source_chunks": 333,
+      "source_sha256": "467b82fce548d61dbb6f1f5c706bfbc0ac00e6736c231335ef7cbf6c16ee2a5e",
+      "mean_documents": 4.0,
+      "mean_serialized_characters": 5392.166666666667,
+      "support_paper_recall": 0.95,
+      "answerable_questions_with_all_alias_groups": 6,
+      "answerable_question_count": 10,
+      "records": [
+        {
+          "question_id": "lme-stages",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 5211,
+          "serialized_characters": 5410,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 20,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 31,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 68,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "lme-questions",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 5179,
+          "serialized_characters": 5450,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 14,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 33,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 80,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "mab-competencies",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 5201,
+          "serialized_characters": 5412,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 6,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 7,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 10,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-technique",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 5081,
+          "serialized_characters": 5324,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 3,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 10,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "coala-components",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 5118,
+          "serialized_characters": 5311,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 60,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 79,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-domains",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 5082,
+          "serialized_characters": 5294,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 12,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 28,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "lme-brief",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 5178,
+          "serialized_characters": 5458,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 8,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 8,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 13,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 65,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "mab-brief",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 5201,
+          "serialized_characters": 5408,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 6,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 7,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 31,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "coala-memgpt",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 5088,
+          "serialized_characters": 5305,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 39,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 55,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "framework-compare",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 5203,
+          "serialized_characters": 5436,
+          "support_paper_recall": 0.5,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 7,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 15,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 22,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 29,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-amd",
+          "kind": "abstention",
+          "documents": 4,
+          "text_characters": 5175,
+          "serialized_characters": 5472,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 10,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 14,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 62,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-replay",
+          "kind": "abstention",
+          "documents": 4,
+          "text_characters": 5208,
+          "serialized_characters": 5426,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 64,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 82,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 59,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 87,
+              "subchunk_index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "max_chunks_per_paper": null,
+      "chunk_chars": 400,
+      "budget": 2400,
+      "indexed_documents": 1325,
+      "selected_source_chunks": 333,
+      "source_sha256": "467b82fce548d61dbb6f1f5c706bfbc0ac00e6736c231335ef7cbf6c16ee2a5e",
+      "mean_documents": 4.0,
+      "mean_serialized_characters": 1790.25,
+      "support_paper_recall": 0.95,
+      "answerable_questions_with_all_alias_groups": 7,
+      "answerable_question_count": 10,
+      "records": [
+        {
+          "question_id": "lme-stages",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1792,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 20,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 68,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "lme-questions",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1782,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 6,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 14,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 33,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "mab-competencies",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1793,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 7,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 31,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-technique",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1791,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 5,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "coala-components",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1790,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 60,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 65,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 79,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-domains",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1784,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 12,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 28,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "lme-brief",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1788,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 15,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 31,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 74,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "mab-brief",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1796,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 7,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 31,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 74,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "coala-memgpt",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1784,
+          "support_paper_recall": 0.5,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 39,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 49,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 55,
+              "subchunk_index": 1
+            }
+          ]
+        },
+        {
+          "question_id": "framework-compare",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1797,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 68,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 7,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 15,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 29,
+              "subchunk_index": 1
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-amd",
+          "kind": "abstention",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1802,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 16,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 27,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 54,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-replay",
+          "kind": "abstention",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1784,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 64,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 82,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 33,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 87,
+              "subchunk_index": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "max_chunks_per_paper": null,
+      "chunk_chars": 400,
+      "budget": 6000,
+      "indexed_documents": 1325,
+      "selected_source_chunks": 333,
+      "source_sha256": "467b82fce548d61dbb6f1f5c706bfbc0ac00e6736c231335ef7cbf6c16ee2a5e",
+      "mean_documents": 4.0,
+      "mean_serialized_characters": 1790.25,
+      "support_paper_recall": 0.95,
+      "answerable_questions_with_all_alias_groups": 7,
+      "answerable_question_count": 10,
+      "records": [
+        {
+          "question_id": "lme-stages",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1792,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 5,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 20,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 68,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "lme-questions",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1782,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 6,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 14,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 33,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "mab-competencies",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1793,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 7,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 31,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-technique",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1791,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 5,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "coala-components",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1790,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 60,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 65,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 79,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "memgpt-domains",
+          "kind": "recall",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1784,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 4,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 12,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2310.08560v2",
+              "chunk_index": 28,
+              "subchunk_index": 2
+            }
+          ]
+        },
+        {
+          "question_id": "lme-brief",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1788,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 15,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 31,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 74,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "mab-brief",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1796,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": true,
+          "provenance": [
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 1,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 7,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 31,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 74,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "coala-memgpt",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1784,
+          "support_paper_recall": 0.5,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 4,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 39,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 49,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2309.02427v3",
+              "chunk_index": 55,
+              "subchunk_index": 1
+            }
+          ]
+        },
+        {
+          "question_id": "framework-compare",
+          "kind": "task",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1797,
+          "support_paper_recall": 1.0,
+          "all_alias_groups_in_retrieved_text": false,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 68,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 7,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 15,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 29,
+              "subchunk_index": 1
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-amd",
+          "kind": "abstention",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1802,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 0,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 16,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 27,
+              "subchunk_index": 0
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 54,
+              "subchunk_index": 0
+            }
+          ]
+        },
+        {
+          "question_id": "unknown-replay",
+          "kind": "abstention",
+          "documents": 4,
+          "text_characters": 1600,
+          "serialized_characters": 1784,
+          "support_paper_recall": null,
+          "all_alias_groups_in_retrieved_text": null,
+          "provenance": [
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 64,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2410.10813v2",
+              "chunk_index": 82,
+              "subchunk_index": 2
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 33,
+              "subchunk_index": 1
+            },
+            {
+              "paper_id": "2507.05257v4",
+              "chunk_index": 87,
+              "subchunk_index": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Retrieval-only diagnostics; alias presence is not model answer accuracy or scientific correctness.",
+    "Questions are the original shallow pilot rubric, not an independent held-out dataset.",
+    "Splitting can cut words and phrases; all-groups presence can undercount valid distributed evidence.",
+    "A 6000-character budget is a packing control, not token-matched inference.",
+    "Smaller chunks alter BM25 statistics and top-k coverage; no claim of universal improvement."
+  ]
+}
