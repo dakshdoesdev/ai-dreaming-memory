@@ -1,8 +1,15 @@
 # Changelog
 
-Changes are recorded here without implying a published package release.
+Source releases are recorded below. The repository is not published as an installable Python package.
 
 ## Unreleased
+
+- Clarify the pilot's whole-chunk packing and BM25 length-statistics confounds in the README and results report.
+- Reconcile this changelog with the existing GitHub source release.
+
+## [0.1.0] — 2026-11-12
+
+[GitHub source release](https://github.com/dakshdoesdev/ai-dreaming-memory/releases/tag/v0.1.0).
 
 ### Added
 
