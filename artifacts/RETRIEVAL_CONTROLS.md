@@ -24,7 +24,7 @@ Full-corpus results are less favorable than the prefix controls: more distractor
 ## Implementation and regression tests
 
 - `research_lab.py evaluate --chunk-chars N` splits selected source chunks after prefix selection, identically for all arms; defaults preserve the original chunking.
-- Exact slices preserve source content, original chunk index and subchunk index. The source database remains unchanged.
+- Exact slices preserve source content. Version-3 model evaluation uses canonical parent-source IDs; the raw-only diagnostic also records subchunk indices. The source database remains unchanged.
 - Reports expose actual document counts, text characters and serialized evidence characters per answer and mean usage by arm.
 - Preflight rejects blank or one-character split tails before any model calls. Reports distinguish selected source chunks from evaluation units and provide per-paper unit hashes.
 - Regressions cover the original packing ceiling, larger-budget packing, finer-granularity packing, exact selected-text coverage, provenance, invalid arguments before inference, Unicode and end-to-end CLI propagation.
@@ -34,7 +34,7 @@ Full-corpus results are less favorable than the prefix controls: more distractor
 
 1. Keep the original study unchanged and label its packing limitation.
 2. Run raw RAG with original chunks and a 6000-character budget as a packing sensitivity control.
-3. Run all three arms with `--chunk-chars 400 --budget 2400` as a granularity control. Record extra consolidation costs and changed batch composition.
+3. Run all three arms with `--chunk-chars 400 --budget 2400` as a retrieval-granularity control. In report version 3, consolidation keeps original source chunks and batches; its prompts and call schedule are invariant to retrieval size.
 4. For a stronger causal comparison, match actual input tokens and source evidence coverage, vary top-k, and compare several independent question/paper sets. The current character-budget controls do not implement token matching.
 5. Score generated answers with an audited rubric including paraphrases, attribution and citations. These phrase-presence measurements do not replace a live answer trial.
 
@@ -49,7 +49,7 @@ python3 research_lab.py evaluate --max-chunks-per-paper 6 --chunk-chars 400 --bu
 
 ## Limits
 
-Phrase coverage means every required alias group appears within retrieved documents; it does not show correct reasoning or scientific validity. Arbitrary character cuts can split terms or evidence, and paper-level recall does not establish answer-bearing passage recall. Smaller units also change BM25 statistics and consolidation-call count. The same pilot questions were reused for diagnosis, so this is exploratory, not an independent confirmatory study.
+Phrase coverage means every required alias group appears within retrieved documents; it does not show correct reasoning or scientific validity. Arbitrary character cuts can split terms or evidence, and paper-level recall does not establish answer-bearing passage recall. Smaller retrieval units still change BM25 statistics. Report version 3 now keeps consolidation source units and call count unchanged. The same pilot questions were reused for diagnosis, so this is exploratory, not an independent confirmatory study.
 
 No live Token Lab follow-up was run because no API key was configured in the current environment. Do not reuse the old pilot scores as scores for the new controls. The original corpus and published model-answer artifacts were preserved.
 

@@ -105,7 +105,7 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
     papers = store.get_papers()
     if not isinstance(papers, list) or not papers:
         raise ValueError("Collect at least one paper before evaluating.")
-    frozen, manifest, paper_ids = [], [], set()
+    frozen, source_chunks, manifest, paper_ids = [], [], [], set()
     for paper in papers:
         metadata = paper["metadata"]
         ident = metadata["arxiv_id"]
@@ -121,7 +121,10 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
             text = chunk["text"]
             if not isinstance(text, str) or not text.strip() or len(text) > 2000:
                 raise ValueError("Paper chunks must contain 1–2000 characters; rechunk before evaluating.")
-            for index, unit in enumerate(evaluation_units(text, chunk_chars)):
+            units = evaluation_units(text, chunk_chars)
+            source_chunks.append({"paper_id": ident, "chunk_index": chunk["chunk_index"], "text": text,
+                                  "retrieval_units": units})
+            for index, unit in enumerate(units):
                 frozen.append({"paper_id": ident, "chunk_index": chunk["chunk_index"],
                                "subchunk_index": index, "text": unit})
         manifest.append({"arxiv_id": ident, "title": metadata.get("title"), "url": metadata.get("url"),
@@ -139,10 +142,10 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
             with contextlib.closing(Memory(str(Path(temp) / "memory.sqlite3"))) as memory:
                 sources = {}
                 start = len(model.calls)
-                for chunk in frozen:
-                    source_id = memory.add(chunk["paper_id"], "user", chunk["text"])
-                    sources[source_id] = {"arxiv_id": chunk["paper_id"], "chunk_index": chunk["chunk_index"],
-                                          "subchunk_index": chunk["subchunk_index"]}
+                for chunk in source_chunks:
+                    source_id = memory.add(chunk["paper_id"], "user", chunk["text"],
+                                           retrieval_units=chunk["retrieval_units"])
+                    sources[source_id] = {"arxiv_id": chunk["paper_id"], "chunk_index": chunk["chunk_index"]}
                     if memory.pending() >= 6:
                         memory.dream(model, batch_size=6)
                 while memory.pending():
@@ -201,7 +204,7 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
         paired[arm] = {"mean_support_cluster_delta": sum(deltas) / len(deltas), "support_clusters": len(deltas),
             "bootstrap_95_ci": interval, "uncertainty": "Exploratory, conditional on one shared corpus; not independent corpus trials."
             if interval else "Too few support clusters (<5); no confidence interval reported."}
-    return {"report_version": 2, "experiment": "paper-memory-pilot", "model": model.model,
+    return {"report_version": 3, "experiment": "paper-memory-pilot", "model": model.model,
         "smoke_only": isinstance(model, SmokeModel),
         "repeats": repeats, "seed": seed, "retrieval_k": k, "context_char_budget": budget,
         "corpus_scope": "first_chunks_per_paper" if max_chunks_per_paper is not None else "all_collected_chunks",
@@ -216,9 +219,13 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
         "question_source_coverage": {"granularity": "paper", "all_support_papers_present": True,
             "answer_evidence_in_selected_chunks_verified": False,
             "limitation": "Support labels identify papers, not answer-bearing chunks; a selected prefix may omit the required evidence."},
-        "consolidation_every_chunks": 6, "consolidation_every_units": 6,
+        "consolidation_every_chunks": 6, "consolidation_every_sources": 6,
+        "consolidation_unit": "original selected source chunk, independent of retrieval splitting",
         "arm_orders": arm_orders, "papers": manifest,
         "corpus_sha256": hashlib.sha256(json.dumps(frozen, sort_keys=True).encode()).hexdigest(),
+        "source_corpus_sha256": hashlib.sha256(json.dumps(
+            [{key: chunk[key] for key in ("paper_id", "chunk_index", "text")} for chunk in source_chunks],
+            sort_keys=True).encode()).hexdigest(),
         "questions_sha256": hashlib.sha256(json.dumps(questions, sort_keys=True).encode()).hexdigest(),
         "metrics": metrics, "paired_vs_rag": paired, "preprocessing": preprocessing, "records": records,
         "preprocessing_usage": _usage([call for entry in preprocessing for call in entry["calls"]]),
@@ -233,6 +240,6 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
             "Summary/replay preprocessing is generated together and shared; raw RAG needs none of that cost.",
             "Replay is retrieved synthetic text, not model training. Character budgets are not token budgets.",
             "Whole-document packing and arm-specific BM25 length statistics can confound the comparison.",
-            "Rechunking uses exact non-overlapping character slices; it can split words and changes consolidation batch composition.",
+            "Retrieval splitting uses exact non-overlapping character slices and can split words; consolidation uses unchanged original sources.",
             "API usage is provider-reported successful-call usage; failed-request charges may be missing.",
             "Temperature zero and repeated hosted calls do not guarantee deterministic outputs."]}

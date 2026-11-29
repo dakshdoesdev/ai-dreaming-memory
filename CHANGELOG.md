@@ -4,6 +4,9 @@ Source releases are recorded below. The repository is not published as an instal
 
 ## Unreleased
 
+- Decouple retrieval partition size from consolidation sources, IDs, prompts and batch schedule; record stable source-corpus hashes separately from retrieval-unit hashes.
+- Specify research-backed acceptance requirements and clearly separate implementation checks from unperformed confirmatory studies.
+
 - Add evaluation-only `--chunk-chars` controls with preserved provenance and per-answer packing metrics.
 - Add read-only raw-RAG diagnostics comparing chunk granularity and context budgets on prefix/full corpora, plus regression tests.
 - Clarify the pilot's whole-chunk packing and BM25 length-statistics confounds in the README and results report.

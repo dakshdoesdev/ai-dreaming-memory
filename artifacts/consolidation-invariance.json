@@ -1,0 +1,37 @@
+{
+  "experiment": "consolidation-invariance-repair",
+  "smoke_only": true,
+  "model_calls": 0,
+  "checks": {
+    "same_selected_source_hash": true,
+    "same_preprocessing_calls": true,
+    "same_derived_storage": true,
+    "different_retrieval_partition_hash": true,
+    "persistent_database_unchanged": true
+  },
+  "source_corpus_sha256": "436f33dac469d6b5cf9c94664a37047bfc4f5eb22a2a93a4a8c907e6a4ca00e4",
+  "settings": [
+    {
+      "chunk_chars": null,
+      "selected_sources": 24,
+      "retrieval_units": 24,
+      "consolidation_calls": 4,
+      "consolidation_every_sources": 6
+    },
+    {
+      "chunk_chars": 400,
+      "selected_sources": 24,
+      "retrieval_units": 96,
+      "consolidation_calls": 4,
+      "consolidation_every_sources": 6
+    }
+  ],
+  "implementation_sha256": {
+    "paper_eval.py": "bb75152e427c14f7c9f955b8f34bc33d79806f31e0d54210c72f8e781ae31798",
+    "memory_lab.py": "607d0fded65197cc2242150bb2ff26d49c95636d8e1144a5dc6928a67a928c73"
+  },
+  "limitations": [
+    "Offline orchestration and invariance verification only; no new generated-answer accuracy claim.",
+    "Character budgets remain approximate; exact-token matching and independent expert evaluation are pending."
+  ]
+}
