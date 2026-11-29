@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 
 from memory_lab import Memory, normalized
-from paper_eval import validate_questions
+from paper_eval import evaluation_units, validate_questions
 
 
 def run_controls(database, questions):
@@ -25,9 +25,8 @@ def run_controls(database, questions):
                 with contextlib.closing(Memory(":memory:")) as memory:
                     provenance = {}
                     for paper, parent, text in selected:
-                        size = width or len(text)
-                        for index, start in enumerate(range(0, len(text), size)):
-                            source = memory.add(paper, "user", text[start:start + size])
+                        for index, unit in enumerate(evaluation_units(text, width)):
+                            source = memory.add(paper, "user", unit)
                             provenance[source] = {"paper_id": paper, "chunk_index": parent, "subchunk_index": index}
                     records = []
                     for question in questions:

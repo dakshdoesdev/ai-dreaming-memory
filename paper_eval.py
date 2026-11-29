@@ -15,6 +15,15 @@ def _positive(value, name):
         raise ValueError(f"{name} must be a positive integer.")
 
 
+def evaluation_units(text, chunk_chars=None):
+    """Keep exact source slices; reject unusable tails before any inference."""
+    width = chunk_chars or len(text)
+    units = [text[start:start + width] for start in range(0, len(text), width)]
+    if not units or any(not unit.strip() or len(unit) < 2 for unit in units):
+        raise ValueError("Chunking creates a blank or one-character unit; choose another --chunk-chars value.")
+    return units
+
+
 def validate_questions(questions, paper_ids):
     """Validate the complete held-out rubric before any paid model request."""
     if not isinstance(questions, list) or not questions:
@@ -107,17 +116,19 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
         if not original_chunks:
             raise ValueError(f"Paper {ident} has no text chunks.")
         chunks = original_chunks[:max_chunks_per_paper] if max_chunks_per_paper is not None else original_chunks
+        first_unit = len(frozen)
         for chunk in chunks:
             text = chunk["text"]
             if not isinstance(text, str) or not text.strip() or len(text) > 2000:
                 raise ValueError("Paper chunks must contain 1–2000 characters; rechunk before evaluating.")
-            width = chunk_chars or len(text)
-            for index, start in enumerate(range(0, len(text), width)):
+            for index, unit in enumerate(evaluation_units(text, chunk_chars)):
                 frozen.append({"paper_id": ident, "chunk_index": chunk["chunk_index"],
-                               "subchunk_index": index, "text": text[start:start + width]})
+                               "subchunk_index": index, "text": unit})
         manifest.append({"arxiv_id": ident, "title": metadata.get("title"), "url": metadata.get("url"),
             "text_sha256": hashlib.sha256(paper["text"].encode()).hexdigest(), "chunks": len(chunks),
             "original_chunks": len(original_chunks), "evaluated_chunks": len(chunks),
+            "selected_source_chunks": len(chunks), "evaluated_units": len(frozen) - first_unit,
+            "evaluated_units_sha256": hashlib.sha256(json.dumps(frozen[first_unit:], sort_keys=True).encode()).hexdigest(),
             "evaluated_chunks_sha256": hashlib.sha256(json.dumps(
                 [{"chunk_index": chunk["chunk_index"], "text": chunk["text"]} for chunk in chunks],
                 sort_keys=True).encode()).hexdigest()})
@@ -198,10 +209,15 @@ def evaluate_papers(store, model, questions, repeats=1, seed=42, k=4, budget=240
         "chunk_chars": chunk_chars,
         "original_chunk_count": sum(paper["original_chunks"] for paper in manifest),
         "evaluated_chunk_count": len(frozen),
+        "selected_source_chunk_count": sum(paper["selected_source_chunks"] for paper in manifest),
+        "evaluated_unit_count": len(frozen),
+        "count_units": {"papers.evaluated_chunks": "original selected source chunks",
+                        "evaluated_chunk_count": "evaluation units after optional splitting"},
         "question_source_coverage": {"granularity": "paper", "all_support_papers_present": True,
             "answer_evidence_in_selected_chunks_verified": False,
             "limitation": "Support labels identify papers, not answer-bearing chunks; a selected prefix may omit the required evidence."},
-        "consolidation_every_chunks": 6, "arm_orders": arm_orders, "papers": manifest,
+        "consolidation_every_chunks": 6, "consolidation_every_units": 6,
+        "arm_orders": arm_orders, "papers": manifest,
         "corpus_sha256": hashlib.sha256(json.dumps(frozen, sort_keys=True).encode()).hexdigest(),
         "questions_sha256": hashlib.sha256(json.dumps(questions, sort_keys=True).encode()).hexdigest(),
         "metrics": metrics, "paired_vs_rag": paired, "preprocessing": preprocessing, "records": records,

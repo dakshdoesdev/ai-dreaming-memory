@@ -105,6 +105,8 @@ The paper database must already contain a corpus, including for offline evaluati
 
 For packing controls, compare the same prefix with `--chunk-chars 400 --budget 2400` and with original chunks at `--budget 6000`. Rechunking preserves original text and records parent/subchunk provenance; it does not modify the source database. It can split words, change BM25 statistics and increase consolidation calls because consolidation still runs every six ingested units. It is an experimental control, not a guaranteed improvement. Reports record actual retrieved-document counts and text/serialized character usage per answer and their means by arm.
 
+A split that creates a blank or one-character unit is rejected during preflight, before model calls; choose another size. Version-2 reports distinguish `selected_source_chunk_count` from `evaluated_unit_count` and include per-paper `selected_source_chunks`, `evaluated_units` and unit hashes. `consolidation_every_units` states the batching unit explicitly; legacy chunk-count fields remain labeled for compatibility.
+
 An offline raw-only diagnostic requires no model or consolidation calls:
 
 ```bash

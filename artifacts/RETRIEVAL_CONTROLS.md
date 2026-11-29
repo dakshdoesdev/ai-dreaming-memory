@@ -26,6 +26,7 @@ Full-corpus results are less favorable than the prefix controls: more distractor
 - `research_lab.py evaluate --chunk-chars N` splits selected source chunks after prefix selection, identically for all arms; defaults preserve the original chunking.
 - Exact slices preserve source content, original chunk index and subchunk index. The source database remains unchanged.
 - Reports expose actual document counts, text characters and serialized evidence characters per answer and mean usage by arm.
+- Preflight rejects blank or one-character split tails before any model calls. Reports distinguish selected source chunks from evaluation units and provide per-paper unit hashes.
 - Regressions cover the original packing ceiling, larger-budget packing, finer-granularity packing, exact selected-text coverage, provenance, invalid arguments before inference, Unicode and end-to-end CLI propagation.
 - A three-repeat offline smoke run completed 108 answer calls over the real prefix with 400-character pieces; all serialized contexts stayed within 2400 characters. This verifies orchestration only.
 

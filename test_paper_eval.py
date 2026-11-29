@@ -124,6 +124,9 @@ class PaperEvaluationTests(unittest.TestCase):
         self.assertEqual(self.store.papers, before)
         self.assertEqual(report["chunk_chars"], 20)
         self.assertGreater(report["evaluated_chunk_count"], 2)
+        self.assertEqual(report["selected_source_chunk_count"], 2)
+        self.assertEqual(report["evaluated_unit_count"], sum(p["evaluated_units"] for p in report["papers"]))
+        self.assertEqual(report["consolidation_every_units"], 6)
         for record in report["records"]:
             for source in record["source_provenance"].values():
                 self.assertIn(source["chunk_index"], (0, 1))
@@ -137,6 +140,14 @@ class PaperEvaluationTests(unittest.TestCase):
             model = RecordingModel()
             with self.subTest(value=value), self.assertRaises(ValueError):
                 evaluate_papers(self.store, model, self.questions, chunk_chars=value)
+            self.assertEqual(model.calls, [])
+
+    def test_unusable_tail_rejected_before_earlier_batches_can_call_model(self):
+        for text in ("x" * 400 + " ", "x" * 401):
+            self.store.papers[0]["chunks"][-1]["text"] = text
+            model = RecordingModel()
+            with self.subTest(text=text[-1:]), self.assertRaisesRegex(ValueError, "blank or one-character"):
+                evaluate_papers(self.store, model, self.questions, chunk_chars=400)
             self.assertEqual(model.calls, [])
 
     def test_overlapping_paper_supports_share_one_cluster(self):
