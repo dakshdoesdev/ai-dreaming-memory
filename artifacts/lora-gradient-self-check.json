@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "self_check": true,
+  "scope": "random-tiny-Qwen-CPU-gradient-check-only",
+  "optimizer_steps": 2,
+  "masked_prompt_tokens": 3,
+  "losses": [
+    4.143340587615967,
+    4.140609264373779
+  ],
+  "adapter_changed": true,
+  "base_unchanged": true,
+  "adapter_before_sha256": "15cd6429446bef7ea68713c44b8a48d2eeb1b7501539fb55db2e91044adbd64e",
+  "adapter_after_sha256": "04e4fb7ad75bbb27b76f699a54426fa013a2c5ec83b55c4a97cfbd1cb44ca8ea",
+  "verification_environment": "local CPU, random tiny Qwen; not Kaggle or pretrained model quality",
+  "training_dependencies": {
+    "transformers": "4.51.3",
+    "peft": "0.15.2",
+    "accelerate": "1.6.0"
+  }
+}
