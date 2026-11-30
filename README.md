@@ -46,7 +46,7 @@ The initial collection contains **four full papers and 333 chunks**. The prefix 
 
 ## Quick start
 
-You need **Python 3.11+ with SQLite FTS5**. There are no external Python packages to install for the application or its unit tests. Poppler's `pdftotext` is needed only when a paper has no usable HTML.
+You need **Python 3.11+ with SQLite**. There are no external Python packages to install for the application or its unit tests. Poppler's `pdftotext` is needed only when a paper has no usable HTML.
 
 ```bash
 git clone https://github.com/dakshdoesdev/ai-dreaming-memory.git
@@ -99,6 +99,7 @@ See [architecture and storage](docs/ARCHITECTURE.md) and the [experiment protoco
 | Review the research design | [Requirements](docs/REQUIREMENTS.md), [protocol](docs/EXPERIMENT.md) and [source research](docs/RESEARCH.md) |
 | Inspect results and extraction errors | [Live results](artifacts/RESULTS.md) and [extraction audit](artifacts/EXTRACTION_AUDIT.md) |
 | Improve the project | [Contributing](CONTRIBUTING.md) and [changelog](CHANGELOG.md) |
+| Train and test a real LoRA adapter | [Optional training pilot](docs/TRAINING.md) |
 
 The original conversation agent is also available through `python3 memory_lab.py chat`. It persists conversations, consolidates every six user messages, and supports `/dream` and `/quit`. Assistant replies are saved as transcript history but excluded from factual evidence.
 

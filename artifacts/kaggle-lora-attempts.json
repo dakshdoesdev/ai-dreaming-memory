@@ -1,0 +1,23 @@
+{
+  "attempts": [
+    {
+      "kaggle_version": 1,
+      "status": "failed",
+      "stage": "unadapted_rag_setup_before_adapter_training",
+      "error": "sqlite3.OperationalError: no such module: fts5",
+      "gpu": "Tesla T4",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.51.3",
+        "peft": "0.15.2",
+        "accelerate": "1.6.0"
+      },
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "hosted_tiny_cpu_self_check_passed": true,
+      "pretrained_adapter_training_completed": false
+    }
+  ],
+  "kernel": "https://www.kaggle.com/code/duxdoestech/lora-memory-replay-pilot",
+  "limitation": "A successful tiny CPU gradient check is not a completed pretrained-model training experiment."
+}

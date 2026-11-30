@@ -1,0 +1,7 @@
+# Optional training environment; the core application does not require these.
+# Use a CUDA-enabled PyTorch installation supplied by Kaggle.
+transformers==4.51.3
+peft==0.15.2
+accelerate==1.6.0
+tokenizers==0.21.4
+huggingface-hub==0.30.2

@@ -1,6 +1,6 @@
 # CLI reference
 
-Run commands from the repository root with Python 3.11+ and SQLite FTS5. The application uses Python's standard library. Poppler's `pdftotext` is needed only for the PDF fallback when a paper has no usable HTML.
+Run commands from the repository root with Python 3.11+ and SQLite. The application uses Python's standard library. Poppler's `pdftotext` is needed only for the PDF fallback when a paper has no usable HTML.
 
 There are two entry points:
 

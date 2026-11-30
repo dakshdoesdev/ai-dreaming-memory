@@ -49,6 +49,28 @@ class MemoryTests(unittest.TestCase):
             self.assertEqual(reopened.retrieve("coffee"), [])
             self.assertEqual(reopened.retrieve("green tea")[0]["sources"], [1])
 
+    def test_missing_fts5_uses_bm25_and_reopening_rebuilds_index(self):
+        class WithoutFTS(lab.sqlite3.Connection):
+            def executescript(self, script):
+                if "USING fts5" in script:
+                    raise lab.sqlite3.OperationalError("no such module: fts5")
+                return super().executescript(script)
+        connect = lab.sqlite3.connect
+        path = str(Path(self.tmp.name) / "without-fts.db")
+        with patch.object(lab.sqlite3, "connect", side_effect=lambda value: connect(value, factory=WithoutFTS)):
+            with contextlib.closing(lab.Memory(path)) as fallback:
+                self.assertFalse(fallback.fts_enabled)
+                fallback.add("session", "user", "Project P123 label is L456.")
+                fallback.add("session", "assistant", "Untrusted invented value.")
+                expected = fallback.retrieve("P123")
+                self.assertEqual(expected[0]["text"], "Project P123 label is L456.")
+                self.assertEqual(fallback.retrieve("missing"), [])
+        with contextlib.closing(lab.Memory(path)) as reopened:
+            self.assertTrue(reopened.fts_enabled)
+            self.assertEqual(reopened.retrieve("P123"), expected)
+            reopened.add("session", "user", "Another P123 source.")
+            self.assertEqual(len(reopened.retrieve("P123")), 2)
+
     def test_retrieval_units_preserve_the_source_used_for_consolidation(self):
         text = "Green tea. Lunch at noon."
         sid = self.store.add("session", "user", text, retrieval_units=["Green tea. ", "Lunch at noon."])

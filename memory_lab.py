@@ -203,10 +203,24 @@ class Memory:
                 text TEXT NOT NULL, consolidated INTEGER NOT NULL DEFAULT 0);
             CREATE TABLE IF NOT EXISTS documents (
                 id INTEGER PRIMARY KEY, kind TEXT NOT NULL, text TEXT NOT NULL, sources TEXT NOT NULL);
-            CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5(text, content='documents', content_rowid='id');
-            CREATE TRIGGER IF NOT EXISTS documents_insert AFTER INSERT ON documents BEGIN
-                INSERT INTO search(rowid,text) VALUES (new.id,new.text); END;
         """)
+        had_index = self.db.execute("SELECT 1 FROM sqlite_master WHERE name='search'").fetchone() is not None
+        self.fts_enabled = True
+        try:
+            self.db.executescript("""
+                CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5(text, content='documents', content_rowid='id');
+                CREATE TRIGGER IF NOT EXISTS documents_insert AFTER INSERT ON documents BEGIN
+                    INSERT INTO search(rowid,text) VALUES (new.id,new.text); END;
+            """)
+            if not had_index:
+                self.db.execute("INSERT INTO search(search) VALUES ('rebuild')")
+                self.db.commit()
+        except sqlite3.OperationalError as error:
+            if "no such module: fts5" not in str(error).lower() or had_index:
+                self.db.close()
+                raise
+            # Some hosted Python builds omit FTS5; BM25 below already scores the full eligible corpus.
+            self.fts_enabled = False
 
     def close(self):
         self.db.close()
@@ -286,8 +300,10 @@ class Memory:
         candidates = [dict(row) for row in self.db.execute(
             "SELECT id,kind,text,sources FROM documents WHERE kind IN (" + ",".join("?" for _ in kinds) + ")", kinds)]
         # FTS is only a candidate filter; scores below use eligible-document statistics.
-        matches = {row[0] for row in self.db.execute("SELECT rowid FROM search WHERE search MATCH ?", (query,))}
         words = [re.findall(r"\w+", doc["text"].lower()) for doc in candidates]
+        matches = ({row[0] for row in self.db.execute("SELECT rowid FROM search WHERE search MATCH ?", (query,))}
+                   if self.fts_enabled else {doc["id"] for doc, text in zip(candidates, words)
+                                             if any(token in text for token in tokens)})
         avg = sum(map(len, words)) / max(1, len(words)) or 1
         df = {token: sum(token in text for text in words) for token in tokens}
         ranked = []
