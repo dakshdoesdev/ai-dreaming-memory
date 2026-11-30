@@ -1,0 +1,9 @@
+{
+  "scope": "local one-parameter CUDA AMP recovery check, not model training",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "overflow_skipped": true,
+  "finite_update_applied": true,
+  "parameter_before": 1.0,
+  "parameter_after_skipped": 1.0,
+  "parameter_after_applied": 0.9000000357627869
+}

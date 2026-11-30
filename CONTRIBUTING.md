@@ -6,7 +6,7 @@ Start with the [README](README.md), [architecture](docs/ARCHITECTURE.md), [CLI r
 
 ## Local development
 
-Use Python 3.11 or newer with SQLite FTS5. The application and test suite use the Python standard library; there is no Python package installation step. Poppler's `pdftotext` is only needed for collecting papers without usable HTML.
+Use Python 3.11 or newer with SQLite. The application and test suite use the Python standard library; there is no Python package installation step. Poppler's `pdftotext` is only needed for collecting papers without usable HTML.
 
 From the repository root:
 

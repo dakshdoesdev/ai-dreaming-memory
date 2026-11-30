@@ -46,7 +46,7 @@ The initial collection contains **four full papers and 333 chunks**. The prefix 
 
 ## Quick start
 
-You need **Python 3.11+ with SQLite FTS5**. There are no external Python packages to install for the application or its unit tests. Poppler's `pdftotext` is needed only when a paper has no usable HTML.
+You need **Python 3.11+ with SQLite**. There are no external Python packages to install for the application or its unit tests. Poppler's `pdftotext` is needed only when a paper has no usable HTML.
 
 ```bash
 git clone https://github.com/dakshdoesdev/ai-dreaming-memory.git

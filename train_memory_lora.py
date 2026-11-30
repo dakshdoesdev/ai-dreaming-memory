@@ -116,6 +116,18 @@ def _batch_tensors(rows, pad_id, device):
     }
 
 
+def scaled_optimizer_step(loss, optimizer, parameters, scaler, clip_fn):
+    """Let AMP skip overflowing gradients before counting an applied update."""
+    enabled = scaler.is_enabled()
+    before = scaler.get_scale()
+    scaler.scale(loss).backward()
+    scaler.unscale_(optimizer)
+    clip_fn(parameters, 1.0, error_if_nonfinite=not enabled)
+    scaler.step(optimizer)
+    scaler.update()
+    return not enabled or scaler.get_scale() >= before
+
+
 def train_stage(model, tokenizer, current, retained, steps, seed, device, out, name, max_length=192):
     import torch
     def encoded_row(row):
@@ -137,9 +149,10 @@ def train_stage(model, tokenizer, current, retained, steps, seed, device, out, n
     use_cuda = str(device).startswith("cuda")
     scaler = torch.amp.GradScaler("cuda", enabled=use_cuda)
     losses, total_tokens, target_tokens, entity_exposures, question_exposures = [], 0, 0, {}, {}
+    updates, skipped = 0, 0
     started = time.monotonic()
     model.train()
-    for step in range(steps):
+    for attempt in range(1, 4 * steps + 1):
         rows = sample_batch(encoded, replay, rng)
         for row in rows:
             entity_exposures[row["entity"]] = entity_exposures.get(row["entity"], 0) + 1
@@ -149,17 +162,21 @@ def train_stage(model, tokenizer, current, retained, steps, seed, device, out, n
         with torch.autocast(device_type="cuda", dtype=torch.float16) if use_cuda else contextlib.nullcontext():
             loss = model(**batch).loss
         if not torch.isfinite(loss):
-            raise ValueError(f"Nonfinite loss in {name} at step {step + 1}.")
-        scaler.scale(loss).backward()
-        scaler.unscale_(optimizer)
-        torch.nn.utils.clip_grad_norm_(trainable, 1.0, error_if_nonfinite=True)
-        scaler.step(optimizer)
-        scaler.update()
+            raise ValueError(f"Nonfinite loss in {name} at attempted batch {attempt}.")
+        applied = scaled_optimizer_step(loss, optimizer, trainable, scaler, torch.nn.utils.clip_grad_norm_)
+        updates += int(applied)
+        skipped += int(not applied)
         losses.append(float(loss.detach().cpu()))
         total_tokens += sum(len(row["input_ids"]) for row in rows)
         target_tokens += sum(row["target_tokens"] for row in rows)
-        if step == 0 or (step + 1) % 16 == 0 or step + 1 == steps:
-            event(out, name, step=step + 1, loss=losses[-1])
+        if attempt == 1 or not applied or updates % 16 == 0 or updates == steps:
+            event(out, name, step=updates, attempted_batches=attempt,
+                  skipped_updates=skipped, loss=losses[-1])
+        if updates == steps:
+            break
+    else:
+        raise ValueError(f"AMP overflow recovery exhausted {4 * steps} attempted batches in {name}; "
+                         f"only {updates}/{steps} optimizer updates applied, {skipped} skipped.")
     if use_cuda:
         torch.cuda.synchronize()
     after_adapter, after_base = parameter_digest(model, True), parameter_digest(model, False)
@@ -170,7 +187,9 @@ def train_stage(model, tokenizer, current, retained, steps, seed, device, out, n
     destination = out / name
     model.save_pretrained(destination)
     tokenizer.save_pretrained(destination)
-    report = {"stage": name, "optimizer_steps": steps, "batch_size": 4, "examples_seen": 4 * steps,
+    report = {"stage": name, "optimizer_steps": updates, "attempted_batches": attempt,
+        "skipped_updates": skipped, "batch_size": 4, "examples_seen": 4 * attempt,
+        "applied_examples": 4 * updates,
         "input_tokens_seen": total_tokens, "target_tokens_seen": target_tokens,
         "seconds": time.monotonic() - started, "losses": losses,
         "adapter_before_sha256": before_adapter, "adapter_after_sha256": after_adapter,
@@ -188,6 +207,7 @@ def evaluate(model, tokenizer, questions, current_facts, device, out, condition,
     model.eval()
     records = []
     with contextlib.closing(Memory(":memory:")) as store:
+        retrieval_backend = "sqlite_fts5_candidate_filter" if store.fts_enabled else "python_token_candidate_filter"
         for fact in current_facts:
             store.add("latest-facts", "user", f"Project {fact['entity']} access label is {fact['answer']}.")
         for row in questions:
@@ -210,6 +230,7 @@ def evaluate(model, tokenizer, questions, current_facts, device, out, condition,
         metrics[kind] = {"correct": sum(row["passed"] for row in subset), "count": len(subset),
                          "accuracy": sum(row["passed"] for row in subset) / len(subset)}
     report = {"condition": condition, "use_rag": use_rag, "full_prompt_token_budget": token_budget,
+        "retrieval_backend": retrieval_backend,
         "metrics": metrics, "correct": sum(row["passed"] for row in records), "count": len(records), "records": records}
     (out / (condition + ".json")).write_text(json.dumps(report, indent=2) + "\n")
     event(out, "evaluated", condition=condition, correct=report["correct"], count=report["count"])

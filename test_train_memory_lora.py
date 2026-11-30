@@ -4,6 +4,7 @@ import random
 import subprocess
 import sys
 import unittest
+from unittest.mock import Mock
 
 import train_memory_lora as trainer
 
@@ -18,6 +19,49 @@ class FakeTokenizer:
 
 
 class TrainingContractTests(unittest.TestCase):
+    def test_amp_overflow_is_skipped_then_finite_update_is_counted(self):
+        class FakeScaler:
+            value = 16.0
+            overflow = True
+
+            def is_enabled(self):
+                return True
+
+            def get_scale(self):
+                return self.value
+
+            def scale(self, loss):
+                return loss
+
+            def unscale_(self, optimizer):
+                pass
+
+            def step(self, optimizer):
+                if not self.overflow:
+                    optimizer.step()
+
+            def update(self):
+                if self.overflow:
+                    self.value /= 2
+                self.overflow = False
+
+        scaler, optimizer, loss, clip = FakeScaler(), Mock(), Mock(), Mock()
+        self.assertFalse(trainer.scaled_optimizer_step(loss, optimizer, [], scaler, clip))
+        optimizer.step.assert_not_called()
+        self.assertTrue(trainer.scaled_optimizer_step(loss, optimizer, [], scaler, clip))
+        optimizer.step.assert_called_once_with()
+        self.assertEqual(loss.backward.call_count, 2)
+        self.assertFalse(clip.call_args.kwargs["error_if_nonfinite"])
+
+    def test_cpu_clipping_still_rejects_nonfinite_gradients(self):
+        scaler = Mock()
+        scaler.is_enabled.return_value = False
+        clip = Mock(side_effect=ValueError("nonfinite gradient"))
+        with self.assertRaisesRegex(ValueError, "nonfinite"):
+            trainer.scaled_optimizer_step(Mock(), Mock(), [], scaler, clip)
+        self.assertTrue(clip.call_args.kwargs["error_if_nonfinite"])
+        scaler.step.assert_not_called()
+
     def test_assistant_only_mask_and_no_target_truncation(self):
         row = {"question": "Which project label?", "answer": "AB42"}
         encoded = trainer.encode_example(FakeTokenizer(), row, max_length=1000)

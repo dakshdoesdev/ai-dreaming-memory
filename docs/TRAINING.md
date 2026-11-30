@@ -48,3 +48,9 @@ Kaggle output is written below `/kaggle/working/memory-lora-run`: adapter checkp
 Require actual changed adapter tensors, unchanged frozen-base hashes, and completed evaluations before calling a run successful. Report retained, updated, new and unknown cases separately; compare old-fact scores with the session-one diagnostic to measure forgetting.
 
 This is a one-seed, small synthetic development experiment with exact label scoring. Curating replay to omit obsolete facts is an explicit policy, not autonomous discovery. A zero or negative result is valid. It cannot establish paper-research quality, biological dreaming, broad memory superiority or the effect of scaling up to a larger LLM. Do not infer successful Kaggle training from an uploaded or queued notebook.
+
+## Hosted runtime compatibility
+
+The first Kaggle attempt reached a Tesla T4 and passed the tiny CPU self-check, but stopped before adapter training because its Python SQLite omitted FTS5. New empty stores now fall back to Python token filtering with the same BM25 scorer; the evaluation report identifies the backend. Existing FTS5-indexed databases still require an FTS5-capable SQLite build. The fallback is tested on synthetic ASCII project labels; Unicode tokenization can differ from SQLite's tokenizer. The failed attempt is preserved in [the attempt log](../artifacts/kaggle-lora-attempts.json).
+
+CUDA mixed-precision training counts only applied optimizer updates. Overflow batches are recorded, the scaler can reduce its scale, and recovery is bounded to four attempted batches per requested update. Exposure and token counts include skipped attempts. A local one-parameter CUDA overflow/recovery check is recorded separately from model training.

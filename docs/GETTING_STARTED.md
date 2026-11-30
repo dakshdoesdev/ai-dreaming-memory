@@ -1,12 +1,12 @@
 # Run your first paper-memory experiment
 
-This walkthrough is for Python developers who want to inspect the experiment locally, then optionally use AMD Token Lab. Run commands from the repository root. You need Python 3.11+ with SQLite FTS5; there is no runtime Python package installation step.
+This walkthrough is for Python developers who want to inspect the experiment locally, then optionally use AMD Token Lab. Run commands from the repository root. You need Python 3.11+ with SQLite; there is no runtime Python package installation step.
 
 ## 1. Check the local installation
 
 ```bash
 python3 --version
-python3 -c "import sqlite3; c = sqlite3.connect(':memory:'); c.execute('CREATE VIRTUAL TABLE f USING fts5(text)'); print('SQLite FTS5 available')"
+python3 -c "from memory_lab import Memory; m = Memory(':memory:'); print('FTS5 enabled:', m.fts_enabled); m.close()"
 python3 -m unittest discover -v
 ```
 
